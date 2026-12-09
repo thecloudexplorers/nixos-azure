@@ -32,7 +32,7 @@
     hostName = "nixos-azure-developer-x";
   };
   system = {
-    stateVersion = "25.05";
+    stateVersion = "26.11";
   };
   virtualisation = {
     azureImage = {

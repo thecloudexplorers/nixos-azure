@@ -12,6 +12,12 @@
       url = "github:nix-community/nixos-generators/master";
       inputs = { nixpkgs = { follows = "nixpkgs"; }; };
     };
+    # Disko partitions the target disk when converting an existing (stock)
+    # VM into NixOS with nixos-anywhere
+    disko = {
+      url = "github:nix-community/disko";
+      inputs = { nixpkgs = { follows = "nixpkgs"; }; };
+    };
     # Ensure loading of VS Code extentions directly from the config
     nix-vscode-extensions = {
       url = "github:nix-community/nix-vscode-extensions/master";
@@ -53,6 +59,23 @@
         ];
         format = "azure";
       };
+    };
+    # nixos-anywhere target: converts a stock Azure VM into the developer VM
+    # by wiping and repartitioning its OS disk (disko) over SSH. Run e.g.:
+    #   nixos-anywhere --flake ./src/nix#azureDevVm root@<public-ip>
+    nixosConfigurations.azureDevVm = nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+      specialArgs = { inherit (self) inputs outputs; };
+      modules = [
+        {
+          # Pin nixpkgs to the flake input, same as the image builds above
+          nix = { registry = { nixpkgs = { flake = nixpkgs; }; }; };
+        }
+        # Import external repo modules like so:
+        nixos-common.nixosModules.localization-en_nl
+        # Import separate modules from the local flake like so:
+        ./generators/azure/developer-vm/anywhere.nix
+      ];
     };
   };
 }
