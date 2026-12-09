@@ -5,6 +5,8 @@ All NixOS configuration for generating and utilizing NixOS VM Images on Azure.
 
 If you'd like practical examples of how to generate VM Images using NixOS Generate, please refer to [the docs here](docs/create-images.md).
 
+To instead convert an existing stock Azure VM into NixOS (greenfield, no local image build needed), see [the nixos-anywhere guide here](docs/nixos-anywhere.md).
+
 ## Uploading images/disks to Azure
 
 if you'd like to know more about how to upload images to Azure:
