@@ -19,7 +19,7 @@ Include something like the following in your flake, to generate OS images direct
         system = "x86_64-linux";
         modules = [
         {
-          # set disk size to to 32G | As per Standard SSD E4
+          # set disk size to 128G | As per Standard SSD E10
           virtualisation.diskSize = 128 * 1024;
         }
         ./generators/azure/base-vm/configuration.nix
@@ -33,14 +33,14 @@ Include something like the following in your flake, to generate OS images direct
           # ./configuration.nix
         ];
         format = "vmware";
-        
+
         # optional arguments:
         # explicit nixpkgs and lib:
         # pkgs = nixpkgs.legacyPackages.x86_64-linux;
         # lib = nixpkgs.legacyPackages.x86_64-linux.lib;
         # additional arguments to pass to modules:
         # specialArgs = { myExtraArg = "foobar"; };
-        
+
         # you can also define your own custom formats
         # customFormats = { "myFormat" = <myFormatModule>; ... };
         # format = "myFormat";
@@ -134,12 +134,12 @@ New-AzResourceGroup -Name $azTargetResourceGroup -Location $azTargetLocation
 
 # To use $Zone or #sku, add -Zone or -DiskSKU parameters to the command
 Add-AzVhd `
-	-ResourceGroupName $azTargetResourceGroup `
-	-LocalFilePath $azLocalDiskPath `
-	-Location $azTargetLocation `
-	-DiskName $azManagedDiskName `
-	-DiskSku $azManagedDiskSku `
-	-DiskHyperVGeneration $azHyperVGen `
-	-DiskOsType $azManagedDiskOSType
+ -ResourceGroupName $azTargetResourceGroup `
+ -LocalFilePath $azLocalDiskPath `
+ -Location $azTargetLocation `
+ -DiskName $azManagedDiskName `
+ -DiskSku $azManagedDiskSku `
+ -DiskHyperVGeneration $azHyperVGen `
+ -DiskOsType $azManagedDiskOSType
 
 ```

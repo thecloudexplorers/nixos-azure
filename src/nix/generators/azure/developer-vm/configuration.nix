@@ -8,11 +8,21 @@
     ../../../modules/system # All basic system settings
     ../../../modules/users # All required users
   ];
-  # set disk size to to 128G | As per Standard SSD E10
-  # Note! When generating VHD files, it gets allocated to memory before
-  # dumping into a file. If you have 32GB of RAM (incl. possible swap),
-  # you will get an out of memory error when generating the VHD image.
-  virtualisation = { diskSize = 128 * 1024; };
+  # Virtual disk size in MiB (128 GiB, as per Standard SSD E10).
+  # diskSize only sets the *virtual* size of the image: the raw image is
+  # created sparse and the root partition spans the full virtual disk, so a
+  # larger diskSize does not increase build memory or disk usage - only the
+  # actual system closure is ever written to the image.
+  # The generated VHD is converted with subformat=fixed,force_size because
+  # Azure only accepts fixed-size VHDs (VHDX is not supported); after upload
+  # the managed disk is provisioned and billed at the full 128 GiB.
+  # Build RAM usage is independent of diskSize (the bootloader VM gets a
+  # fixed 1 GiB and qemu-img streams the VHD conversion). An out-of-memory
+  # error can only occur if the Nix store/build directory itself lives on
+  # tmpfs (e.g. a NixOS live ISO), where the output VHD lands in RAM.
+  virtualisation = {
+    diskSize = 128 * 1024;
+  };
   # Set a generic started networking hostname.
   networking = {
     # This can be changed for individual hosts later
@@ -21,10 +31,14 @@
     # can be applied per *instance* of the image
     hostName = "nixos-azure-developer-x";
   };
-  system = { stateVersion = "25.05"; };
+  system = {
+    stateVersion = "25.05";
+  };
   virtualisation = {
     azureImage = {
+      # ESP partition size in MiB; only effective when vmGeneration is "v2"
       bootSize = 512;
+      # "v1" = BIOS boot (Azure Gen1), "v2" = UEFI boot (Azure Gen2)
       vmGeneration = "v1";
     };
   };
