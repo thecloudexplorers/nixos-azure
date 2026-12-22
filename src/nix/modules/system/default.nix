@@ -15,38 +15,40 @@
       # Add the following Microsoft packages
       azure-cli
       bicep
-      microsoft-edge
+      #microsoft-edge
       microsoft-identity-broker
       powershell
-      # Various development tools/packages
-      beekeeper-studio # For any type of SQL ops
-      hugo
+      # Nix dev tools
       nixfmt-classic
+      nixos-anywhere
       nixos-generators
       nixos-option
     ];
   };
+
+  # Load nvme kernel module to ensure SSD images also work
+  boot.initrd.kernelModules = [
+    "nvme"
+  ];
   nixpkgs = {
     config = {
-      allowUnfreePredicate = pkg:
+      allowUnfreePredicate =
+        pkg:
         builtins.elem (lib.getName pkg) [
-          "microsoft-edge"
+          #"microsoft-edge"
           "microsoft-identity-broker"
-          "vscode"
-          "vscode-with-extensions"
+          #"vscode"
+          #"vscode-with-extensions"
         ];
-      # As an example, how to include insecure packages
-      # including beekeeper studio here. Why is it
-      # marked as insecure? Electron version 31.
-      # More information here:
-      # https://github.com/beekeeper-studio/beekeeper-studio/issues/2968
-      permittedInsecurePackages = [ "beekeeper-studio-5.3.4" ];
     };
   };
   services = {
     openssh = {
       enable = true;
-      ports = [ 22 22022 ];
+      ports = [
+        22
+        22022
+      ];
       openFirewall = true;
     };
     waagent = {
@@ -60,12 +62,24 @@
       # the Windos Azure Agent at this time.
       enable = true;
       # Filesystem settings
-      btrfs = { enable = true; };
-      ext4 = { enable = true; };
-      xfs = { enable = true; };
+      btrfs = {
+        enable = true;
+      };
+      ext4 = {
+        enable = true;
+      };
+      xfs = {
+        enable = true;
+      };
       # Networking related settings
-      network = { enable = true; };
+      network = {
+        enable = true;
+      };
     };
   };
-  programs = { ssh = { startAgent = true; }; };
+  programs = {
+    ssh = {
+      startAgent = true;
+    };
+  };
 }
