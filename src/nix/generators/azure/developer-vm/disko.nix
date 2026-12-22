@@ -9,8 +9,11 @@
   # nixos-anywhere.
   disko.devices.disk.main = {
     type = "disk";
-    # Azure presents the VM OS disk as /dev/sda
-    device = "/dev/nvme0n1";
+    # TODO: Set the correct drive ID. Use ID instead of NAME as that might
+    # change during the reboot into KEXEC when doing nixos-anywhere install.
+    # Check the id using `lsblk -o NAME,ID-LINK,TYPE,SIZE,MOUNTPOINTS`
+    # Double check the id by validating `ls -l /dev/disk/by-id/`
+    device = "/dev/disk/by-id/nvme-eui.00xxxxxxxxxxxxx";
     content = {
       type = "gpt";
       partitions = {
