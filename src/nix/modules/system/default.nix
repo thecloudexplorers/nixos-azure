@@ -10,19 +10,7 @@
       nmap
       openssl
       # Package for secrets management
-      git-credential-manager
-      keepassxc
-      # Add the following Microsoft packages
-      azure-cli
-      bicep
-      #microsoft-edge
       microsoft-identity-broker
-      powershell
-      # Nix dev tools
-      nixfmt-classic
-      nixos-anywhere
-      nixos-generators
-      nixos-option
     ];
   };
 
@@ -30,25 +18,20 @@
   boot.initrd.kernelModules = [
     "nvme"
   ];
+
   nixpkgs = {
     config = {
       allowUnfreePredicate =
         pkg:
         builtins.elem (lib.getName pkg) [
-          #"microsoft-edge"
           "microsoft-identity-broker"
-          #"vscode"
-          #"vscode-with-extensions"
         ];
     };
   };
   services = {
     openssh = {
       enable = true;
-      ports = [
-        22
-        22022
-      ];
+      ports = [ 22 ];
       openFirewall = true;
     };
     waagent = {

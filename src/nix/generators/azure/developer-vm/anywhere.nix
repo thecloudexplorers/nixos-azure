@@ -12,8 +12,8 @@
     # console) - the same module the generated image gets via azure-image.nix
     "${toString modulesPath}/virtualisation/azure-common.nix"
     ./disko.nix
-    #../../../modules/desktop
-    #../../../modules/development
+    ../../../modules/desktop
+    ../../../modules/development
     ../../../modules/system
     ../../../modules/users
   ];

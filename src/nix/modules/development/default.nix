@@ -1,5 +1,8 @@
 { ... }:
 
 {
-  imports = [ ./vscode ];
+  imports = [
+    ./vscode
+    ./packages.nix
+  ];
 }
