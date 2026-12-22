@@ -10,14 +10,14 @@
   disko.devices.disk.main = {
     type = "disk";
     # Azure presents the VM OS disk as /dev/sda
-    device = "/dev/sda";
+    device = "/dev/nvme0n1";
     content = {
       type = "gpt";
       partitions = {
         ESP = {
           name = "ESP";
-          start = "1M";
-          size = "4097M";
+          start = "4M";
+          size = "4100M";
           type = "EF00";
           content = {
             type = "filesystem";
