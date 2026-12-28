@@ -14,10 +14,22 @@
     ];
   };
 
-  # Load nvme kernel module to ensure SSD images also work
-  boot.initrd.kernelModules = [
-    "nvme"
-  ];
+  # Load nvme kernel modules to ensure SSD images also work, and use the
+  # NVMe I/O timeout Microsoft recommends for Azure remote NVMe disks.
+  # pci_hyperv is needed so stage 1 can enumerate the Hyper-V virtual PCI
+  # bus that the Azure NVMe controller sits behind.
+  boot = {
+    initrd = {
+      kernelModules = [
+        "nvme"
+        "nvme_core"
+        "pci_hyperv"
+      ];
+    };
+    kernelParams = [
+      "nvme_core.io_timeout=240"
+    ];
+  };
 
   # Unfree packages are allowed in modules/development/packages.nix
   services = {

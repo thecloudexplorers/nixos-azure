@@ -9,10 +9,10 @@
   # nixos-anywhere.
   disko.devices.disk.main = {
     type = "disk";
-    # TODO: Set the correct drive ID. Use ID instead of NAME as that might
     # change during the reboot into KEXEC when doing nixos-anywhere install.
     # Check the id using `lsblk -o NAME,ID-LINK,TYPE,SIZE,MOUNTPOINTS`
     # Double check the id by validating `ls -l /dev/disk/by-id/`
+    # TODO: Set the correct drive ID. Use ID instead of NAME as that might
     device = "/dev/disk/by-id/nvme-eui.00xxxxxxxxxxxxx";
     content = {
       type = "gpt";
@@ -24,6 +24,9 @@
           type = "EF00";
           content = {
             type = "filesystem";
+            # The by-partlabel symlink can appear after disko tries to use it
+            # https://github.com/nix-community/disko/issues/739
+            preCreateHook = "sleep 3";
             format = "vfat";
             mountpoint = "/boot";
             mountOptions = [ "umask=0077" ];
@@ -34,6 +37,9 @@
           size = "100%";
           content = {
             type = "filesystem";
+            # The by-partlabel symlink can appear after disko tries to use it
+            # https://github.com/nix-community/disko/issues/739
+            preCreateHook = "sleep 3";
             format = "ext4";
             mountpoint = "/";
           };
