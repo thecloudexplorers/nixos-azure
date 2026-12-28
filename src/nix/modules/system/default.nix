@@ -1,4 +1,4 @@
-{ lib, pkgs, ... }:
+{ pkgs, ... }:
 
 {
   # Define all system level packages to be added
@@ -19,15 +19,7 @@
     "nvme"
   ];
 
-  nixpkgs = {
-    config = {
-      allowUnfreePredicate =
-        pkg:
-        builtins.elem (lib.getName pkg) [
-          "microsoft-identity-broker"
-        ];
-    };
-  };
+  # Unfree packages are allowed in modules/development/packages.nix
   services = {
     openssh = {
       enable = true;

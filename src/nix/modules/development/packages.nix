@@ -20,10 +20,14 @@
   };
   nixpkgs = {
     config = {
+      # Single place for ALL unfree packages: allowUnfreePredicate
+      # functions defined in several modules do not merge, so do not
+      # set it anywhere else.
       allowUnfreePredicate =
         pkg:
         builtins.elem (lib.getName pkg) [
           "microsoft-edge"
+          "microsoft-identity-broker"
           "vscode"
           "vscode-with-extensions"
         ];
