@@ -38,6 +38,22 @@
         "type": "github"
       }
     },
+    "nix-modules-catalog": {
+      "locked": {
+        "lastModified": 1796930706,
+        "narHash": "sha256-AvF7KSsyZ+GF0J6wdhKD0H0bmHonPC21yEsAjWbGm5s=",
+        "owner": "thecloudexplorers",
+        "repo": "nix-modules-catalog",
+        "rev": "edb6bcbf2013d112e122498745a6882c16e77b47",
+        "type": "github"
+      },
+      "original": {
+        "owner": "thecloudexplorers",
+        "ref": "main",
+        "repo": "nix-modules-catalog",
+        "type": "github"
+      }
+    },
     "nix-vscode-extensions": {
       "inputs": {
         "flake-utils": "flake-utils",
@@ -70,22 +86,6 @@
       "original": {
         "owner": "nix-community",
         "repo": "nixpkgs.lib",
-        "type": "github"
-      }
-    },
-    "nixos-common": {
-      "locked": {
-        "lastModified": 1757491861,
-        "narHash": "sha256-UX80VcbpVdIHVuI8bVemLRxY6ES9IQ+PLm23Ojm+HqQ=",
-        "owner": "thecloudexplorers",
-        "repo": "nixos-common",
-        "rev": "764e9b057cca99ee9eaeb6b4c774a4442ddefc3d",
-        "type": "github"
-      },
-      "original": {
-        "owner": "thecloudexplorers",
-        "ref": "main",
-        "repo": "nixos-common",
         "type": "github"
       }
     },
@@ -146,8 +146,8 @@
     "root": {
       "inputs": {
         "disko": "disko",
+        "nix-modules-catalog": "nix-modules-catalog",
         "nix-vscode-extensions": "nix-vscode-extensions",
-        "nixos-common": "nixos-common",
         "nixos-generators": "nixos-generators",
         "nixpkgs": "nixpkgs_2"
       }
