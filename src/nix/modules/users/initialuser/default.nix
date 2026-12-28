@@ -3,8 +3,8 @@
 {
   users = {
     users = {
-      "initialuser" = {
-        name = "initialuser";
+      "nixlocaladmin" = {
+        name = "nixlocaladmin";
         enable = true;
         group = "users";
         createHome = true;

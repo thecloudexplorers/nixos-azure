@@ -1,4 +1,4 @@
-{ lib, pkgs, ... }:
+{ pkgs, ... }:
 
 {
   # Define all system level packages to be added
@@ -10,43 +10,32 @@
       nmap
       openssl
       # Package for secrets management
-      git-credential-manager
-      keepassxc
-      # Add the following Microsoft packages
-      azure-cli
-      bicep
-      microsoft-edge
       microsoft-identity-broker
-      powershell
-      # Various development tools/packages
-      beekeeper-studio # For any type of SQL ops
-      hugo
-      nixfmt-classic
-      nixos-generators
-      nixos-option
     ];
   };
-  nixpkgs = {
-    config = {
-      allowUnfreePredicate = pkg:
-        builtins.elem (lib.getName pkg) [
-          "microsoft-edge"
-          "microsoft-identity-broker"
-          "vscode"
-          "vscode-with-extensions"
-        ];
-      # As an example, how to include insecure packages
-      # including beekeeper studio here. Why is it
-      # marked as insecure? Electron version 31.
-      # More information here:
-      # https://github.com/beekeeper-studio/beekeeper-studio/issues/2968
-      permittedInsecurePackages = [ "beekeeper-studio-5.3.4" ];
+
+  # Load nvme kernel modules to ensure SSD images also work, and use the
+  # NVMe I/O timeout Microsoft recommends for Azure remote NVMe disks.
+  # pci_hyperv is needed so stage 1 can enumerate the Hyper-V virtual PCI
+  # bus that the Azure NVMe controller sits behind.
+  boot = {
+    initrd = {
+      kernelModules = [
+        "nvme"
+        "nvme_core"
+        "pci_hyperv"
+      ];
     };
+    kernelParams = [
+      "nvme_core.io_timeout=240"
+    ];
   };
+
+  # Unfree packages are allowed in modules/development/packages.nix
   services = {
     openssh = {
       enable = true;
-      ports = [ 22 22022 ];
+      ports = [ 22 ];
       openFirewall = true;
     };
     waagent = {
@@ -60,12 +49,24 @@
       # the Windos Azure Agent at this time.
       enable = true;
       # Filesystem settings
-      btrfs = { enable = true; };
-      ext4 = { enable = true; };
-      xfs = { enable = true; };
+      btrfs = {
+        enable = true;
+      };
+      ext4 = {
+        enable = true;
+      };
+      xfs = {
+        enable = true;
+      };
       # Networking related settings
-      network = { enable = true; };
+      network = {
+        enable = true;
+      };
     };
   };
-  programs = { ssh = { startAgent = true; }; };
+  programs = {
+    ssh = {
+      startAgent = true;
+    };
+  };
 }
